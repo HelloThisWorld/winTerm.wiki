@@ -26,6 +26,7 @@ GitHub Release. Latest remains v1.2.0.
 
 [Canonical entry](https://github.com/HelloThisWorld/winTerm/blob/e3033cced4f68ae6e50962b48c91eb432d3d0e17/CHANGELOG.md#122---2026-08-02) ·
 [implementation progress](https://github.com/HelloThisWorld/winTerm/blob/e3033cced4f68ae6e50962b48c91eb432d3d0e17/docs/current-progress.md) ·
+[PR #28](https://github.com/HelloThisWorld/winTerm/pull/28) ·
 [source commit](https://github.com/HelloThisWorld/winTerm/commit/e3033cced4f68ae6e50962b48c91eb432d3d0e17)
 
 ## 1.2.1 — 2026-08-02

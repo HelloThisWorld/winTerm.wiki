@@ -7,6 +7,8 @@ the Wiki explains their user-visible and engineering effect.
 ## 2026-08-02 — Command Timeline Phase 2 checkpoint
 
 - **Source:** [`e3033cced4f68ae6e50962b48c91eb432d3d0e17`](https://github.com/HelloThisWorld/winTerm/commit/e3033cced4f68ae6e50962b48c91eb432d3d0e17)
+- **Pull request:** [#28 — feat: add Command Timeline phase 2 checkpoint](https://github.com/HelloThisWorld/winTerm/pull/28)
+- **Merged source:** [`395f9becd3237bf0d439ba58de50a667a911445d`](https://github.com/HelloThisWorld/winTerm/commit/395f9becd3237bf0d439ba58de50a667a911445d)
 - **Version intent:** `1.2.2` / tag `v1.2.2`.
 - **Summary:** Adds the pane-owned, read-only Command Timeline overlay; pure
   deterministic navigation; incremental Phase 1 index consumption; keyboard,

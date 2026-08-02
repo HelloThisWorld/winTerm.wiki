@@ -1,0 +1,46 @@
+# Development Changes
+
+This ledger maps winTerm source changes to their durable GitHub records and
+the Wiki pages synchronized with them. Source commits remain authoritative;
+the Wiki explains their user-visible and engineering effect.
+
+## 2026-08-02 — Command Timeline Phase 2 checkpoint
+
+- **Source:** [`e3033cced4f68ae6e50962b48c91eb432d3d0e17`](https://github.com/HelloThisWorld/winTerm/commit/e3033cced4f68ae6e50962b48c91eb432d3d0e17)
+- **Version intent:** `1.2.2` / tag `v1.2.2`.
+- **Summary:** Adds the pane-owned, read-only Command Timeline overlay; pure
+  deterministic navigation; incremental Phase 1 index consumption; keyboard,
+  pointer, wheel, accessibility, privacy, warm-access, and cleanup behavior;
+  shortcut remapping; version synchronization; CI badge repair; and permanent
+  changelog/Wiki policy.
+- **Documentation:** [Wiki changelog](Changelog#122--2026-08-02),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/e3033cced4f68ae6e50962b48c91eb432d3d0e17/CHANGELOG.md#122---2026-08-02),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/e3033cced4f68ae6e50962b48c91eb432d3d0e17/docs/current-progress.md).
+- **Boundary:** No command insertion, copy, paste, execution, output jump,
+  search, persistence, Release asset, installer, website, or screenshot change.
+
+## 2026-08-02 — Command Timeline Phase 1 checkpoint
+
+- **Merged source:** [`510c326e474eccfbc40f8f6763b4b9227a2aa6b0`](https://github.com/HelloThisWorld/winTerm/commit/510c326e474eccfbc40f8f6763b4b9227a2aa6b0)
+- **Pull request:** [#26 — feat: add Command Timeline Phase 1 checkpoint](https://github.com/HelloThisWorld/winTerm/pull/26)
+- **Version intent:** `1.2.1` / tag `v1.2.1`.
+- **Summary:** Introduced pane-local OSC 133 indexing, stable native mark
+  identity, bounded command-text caching, no output cache or persistence, warm
+  `markRevision` reads, and lifecycle/reflow/eviction/close coverage.
+- **Documentation:** [Wiki changelog](Changelog#121--2026-08-02) and
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/main/CHANGELOG.md#121---2026-08-02).
+
+## 2026-08-02 — Test cleanup and label-gated CI
+
+- **Merged source:** [`abb581a2a661f1d3a1f34b2ac384ce4c7e3c69c9`](https://github.com/HelloThisWorld/winTerm/commit/abb581a2a661f1d3a1f34b2ac384ce4c7e3c69c9)
+- **Pull request:** [#27 — fix: prevent hanging tests and optimize CI builds](https://github.com/HelloThisWorld/winTerm/pull/27)
+- **Summary:** Added bounded TAEF process-tree cleanup and made native build,
+  delivery, and `ci:full` validation explicit maintainer-selected gates while
+  ordinary pull requests retain quick validation.
+
+## Synchronization rule
+
+Every source commit that changes user-visible behavior, versioning, release
+status, or project history must update the root `CHANGELOG.md` and the matching
+Wiki record in the same delivery cycle. A later source correction receives a
+new ledger entry; published tags and Releases are never rewritten.

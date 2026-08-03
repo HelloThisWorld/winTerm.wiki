@@ -15,16 +15,16 @@ Microsoft.
 ## Current status
 
 - **Latest public release:** [v1.2.0](https://github.com/HelloThisWorld/winTerm/releases/tag/v1.2.0).
-- **Current engineering checkpoint:** `v1.2.3`, Command Timeline Phase 3.
-- `v1.2.1` through `v1.2.3` are engineering checkpoints, not public GitHub
+- **Current engineering checkpoint:** `v1.2.4`, Command Timeline Phase 4.
+- `v1.2.1` through `v1.2.4` are engineering checkpoints, not public GitHub
   Releases. The stable `/releases/latest` download remains v1.2.0.
 
-Command Timeline Phase 3 adds entry actions on top of the Phase 2 overlay:
-loading a command onto the input line without executing it, copying a command
-or its output, and jumping to a command's output. A load never appends a
-carriage return, never reads the Windows clipboard, and never leaves the pane
-it came from. Search, filtering, and public `commandTimeline` settings remain
-Phase 4 boundaries.
+Command Timeline Phase 4 completes the in-memory feature surface: pane-local
+search over each pane's bounded command text, the `commandTimeline.enabled` and
+`commandTimeline.historyLimit` settings, trustworthy shell-degradation states,
+and bounded history with oldest-first eviction. Search is literal and
+case-insensitive, never reads command output, and is never persisted. There is
+still no persistent history, no output cache, and no telemetry.
 
 ## Feature guides
 

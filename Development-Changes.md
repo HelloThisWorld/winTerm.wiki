@@ -4,6 +4,32 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-04 — Command Timeline Phase 4 checkpoint
+
+- **Source:** [`c1426996372c5af0ba442eebf5603bad15a9135e`](https://github.com/HelloThisWorld/winTerm/commit/c1426996372c5af0ba442eebf5603bad15a9135e)
+- **Branch:** `feature/command-timeline-v1.3.0-phase4`, stacked on
+  `feature/command-timeline-v1.3.0` (Phase 3, not yet merged)
+- **Version intent:** `1.2.4` / tag `v1.2.4`.
+- **Summary:** Completes the in-memory Command Timeline surface. Adds pane-local
+  literal case-insensitive search over each pane's bounded command-text index
+  with a 256 UTF-16 surrogate-safe query cap, a filtered projection that keeps
+  stable `CommandId` identity, `/` and Tab focus routing that never reaches the
+  PTY, Escape clear-then-close, the `commandTimeline.enabled` and
+  `commandTimeline.historyLimit` settings with a Settings UI section, four
+  distinct shell-degradation states, and bounded per-pane history with
+  oldest-first eviction.
+- **Documentation:** [Wiki changelog](Changelog#124--2026-08-04),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/CHANGELOG.md#124---2026-08-04),
+  [Phase 4 development notes](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/docs/development/command-timeline-phase4.md),
+  [Command Timeline user guide](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/docs/user/command-timeline.md),
+  [keyboard shortcuts](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/docs/user/keyboard-shortcuts.md),
+  [privacy](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/docs/user/privacy.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/docs/current-progress.md).
+- **Boundary:** No persistent history, output cache, output search, regex or
+  fuzzy matching, telemetry, automatic execution, ConPTY/VT/TextBuffer/renderer
+  change, workspace or shell protocol schema change, installer, Portable
+  packaging, Release asset, Latest update, website change, or screenshot.
+
 ## 2026-08-03 — Command Timeline Phase 3 checkpoint
 
 - **Source:** [`08afcea737e21ca2d8b7f83704efe94601215c3f`](https://github.com/HelloThisWorld/winTerm/commit/08afcea737e21ca2d8b7f83704efe94601215c3f)

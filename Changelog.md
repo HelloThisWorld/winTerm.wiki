@@ -6,6 +6,37 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.2.4 — 2026-08-04
+
+**Status:** Command Timeline Phase 4 engineering checkpoint; not a public
+GitHub Release. Latest remains v1.2.0.
+
+- Added pane-local Command Timeline search. `/` or Tab focuses the filter box,
+  typing filters the current pane's commands, Up and Down walk the matches, and
+  Enter still loads without executing. Neither the focus keys nor the query text
+  reach the shell.
+- Search is a literal case-insensitive substring match over bounded in-memory
+  command text only — no regex, no fuzzy matching, no output search, and no
+  terminal-buffer rescan. Queries are capped at 256 UTF-16 code units and
+  truncated surrogate-safe, and are never persisted.
+- The filtered projection keeps stable `CommandId` identity: a still-matching
+  command stays selected, a command that stops matching hands selection to the
+  nearest surviving match, and a non-matching new command never moves it.
+- Added the `commandTimeline.enabled` and `commandTimeline.historyLimit` global
+  settings (defaults `true` and `500`, range 50–5000) under
+  Settings → Appearance → Command timeline. Existing settings files need no
+  migration, and out-of-range values are clamped rather than rejected.
+- Added bounded per-pane history with oldest-first eviction that applies to
+  existing and new panes. Raising the limit never resurrects an evicted command,
+  and sequence IDs are never reused.
+- Added four distinct empty states so an unsupported shell is never reported as
+  simply having run no commands.
+
+[Canonical entry](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/CHANGELOG.md#124---2026-08-04) ·
+[Phase 4 notes](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/docs/development/command-timeline-phase4.md) ·
+[user guide](https://github.com/HelloThisWorld/winTerm/blob/c1426996372c5af0ba442eebf5603bad15a9135e/docs/user/command-timeline.md) ·
+[source commit](https://github.com/HelloThisWorld/winTerm/commit/c1426996372c5af0ba442eebf5603bad15a9135e)
+
 ## 1.2.3 — 2026-08-03
 
 **Status:** Command Timeline Phase 3 engineering checkpoint; not a public

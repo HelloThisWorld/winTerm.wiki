@@ -4,6 +4,27 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-04 — winTerm 1.3.0-alpha1 prerelease
+
+- **Source:** [`cdfa02be0ac0f9f3c7ba8bd34200854323dbf130`](https://github.com/HelloThisWorld/winTerm/commit/cdfa02be0ac0f9f3c7ba8bd34200854323dbf130)
+- **Branch:** `release/v1.3.0-alpha1`, based on `main`
+- **Version intent:** `1.3.0-alpha1` / tag `v1.3.0-alpha1`, channel `alpha`.
+- **Summary:** Promotes the Command Timeline to a testable alpha. The feature
+  content was already on `main` as checkpoints v1.2.1–v1.2.4; this moves the
+  release metadata and makes the version gates channel-aware. `verify-version.ps1`
+  now accepts `stable`, `alpha`, and `beta` and enforces that the channel, the
+  module prerelease suffix, and the application-version suffix agree. The WinGet
+  workflow now skips prerelease Releases.
+- **Publication boundary:** The release workflow marks any non-stable channel
+  `--prerelease --latest=false`, so `/releases/latest` keeps resolving to
+  v1.2.0. The alpha is deliberately **not** listed on `winterm-site` and is
+  **not** submitted to WinGet. The Setup EXE is unsigned and says so in its
+  release notes.
+- **Documentation:** [Wiki changelog](Changelog#130-alpha1--2026-08-04),
+  [release notes](https://github.com/HelloThisWorld/winTerm/blob/cdfa02be0ac0f9f3c7ba8bd34200854323dbf130/docs/releases/1.3.0-alpha1.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/cdfa02be0ac0f9f3c7ba8bd34200854323dbf130/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/cdfa02be0ac0f9f3c7ba8bd34200854323dbf130/docs/current-progress.md).
+
 ## 2026-08-04 — Command Timeline Phase 4 checkpoint
 
 - **Source:** [`c1426996372c5af0ba442eebf5603bad15a9135e`](https://github.com/HelloThisWorld/winTerm/commit/c1426996372c5af0ba442eebf5603bad15a9135e)

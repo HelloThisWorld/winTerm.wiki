@@ -15,7 +15,10 @@ Microsoft.
 ## Current status
 
 - **Latest public release:** [v1.2.0](https://github.com/HelloThisWorld/winTerm/releases/tag/v1.2.0).
-- **Current engineering checkpoint:** `v1.2.4`, Command Timeline Phase 4.
+- **Current prerelease:** [`v1.3.0-alpha1`](https://github.com/HelloThisWorld/winTerm/releases/tag/v1.3.0-alpha1)
+  — Command Timeline alpha, for local testing. Marked as a GitHub prerelease,
+  so it does not replace the stable download.
+- **Last engineering checkpoint:** `v1.2.4`, Command Timeline Phase 4.
 - `v1.2.1` through `v1.2.4` are engineering checkpoints, not public GitHub
   Releases. The stable `/releases/latest` download remains v1.2.0.
 

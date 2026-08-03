@@ -6,6 +6,28 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.0-alpha1 — 2026-08-04
+
+**Status:** Alpha prerelease for local testing. Published as a GitHub
+prerelease with `--latest=false`, so Latest remains v1.2.0. Not listed on the
+winTerm website and not submitted to WinGet.
+
+- Promoted the Command Timeline to a testable prerelease, combining engineering
+  checkpoints v1.2.1 through v1.2.4: pane-owned OSC 133 index, overlay and
+  deterministic navigation, load/copy/jump entry actions, and pane-local search
+  with the two public settings.
+- Published `commandTimeline.enabled` (default `true`) and
+  `commandTimeline.historyLimit` (default `500`, range 50–5000) under
+  Settings → Appearance → Command timeline.
+- Made the version gate channel-aware: `stable`, `alpha`, and `beta` are
+  accepted, and the channel, module prerelease suffix, and application-version
+  suffix must agree.
+- Added a prerelease guard to the WinGet workflow.
+- The Setup EXE is not Authenticode-signed; verify against `SHA256SUMS.txt`.
+
+[Release notes](https://github.com/HelloThisWorld/winTerm/blob/cdfa02be0ac0f9f3c7ba8bd34200854323dbf130/docs/releases/1.3.0-alpha1.md) ·
+[source commit](https://github.com/HelloThisWorld/winTerm/commit/cdfa02be0ac0f9f3c7ba8bd34200854323dbf130)
+
 ## 1.2.4 — 2026-08-04
 
 **Status:** Command Timeline Phase 4 engineering checkpoint; not a public

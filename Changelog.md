@@ -6,6 +6,33 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.2.3 — 2026-08-03
+
+**Status:** Command Timeline Phase 3 engineering checkpoint; not a public
+GitHub Release. Latest remains v1.2.0.
+
+- Added Enter and single-click loading of the selected command onto the focused
+  pane's input line. The load never executes: no carriage return is appended,
+  the `CarriageReturnNewline` paste filter is not applied, the Windows clipboard
+  is never read, and only this pane's connection is targeted.
+- Added Space to jump to a command's output, Ctrl+C to copy the selected
+  command, and a per-entry context menu with copy command, copy output, and
+  jump to output. Every action resolves through the stable pane-scoped
+  `CommandId`, never a XAML row index.
+- Added multi-line and large-load protection: a multi-line command is refused
+  when the shell has not enabled bracketed paste, and a load above 1024
+  characters requires a confirming Enter.
+- Added execution-generation tracking so a completion belonging to a retired
+  command is detected and discarded, and loaded-input state is released when
+  the loaded command is evicted.
+- Output is resolved from the terminal buffer only for an explicit copy action
+  and is never cached, indexed, or retained.
+
+[Canonical entry](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/CHANGELOG.md#123---2026-08-03) ·
+[Phase 3 notes](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/docs/development/command-timeline-phase3.md) ·
+[user guide](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/docs/user/command-timeline.md) ·
+[source commit](https://github.com/HelloThisWorld/winTerm/commit/08afcea737e21ca2d8b7f83704efe94601215c3f)
+
 ## 1.2.2 — 2026-08-02
 
 **Status:** Command Timeline Phase 2 engineering checkpoint; not a public

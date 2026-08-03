@@ -4,6 +4,27 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-03 — Command Timeline Phase 3 checkpoint
+
+- **Source:** [`08afcea737e21ca2d8b7f83704efe94601215c3f`](https://github.com/HelloThisWorld/winTerm/commit/08afcea737e21ca2d8b7f83704efe94601215c3f)
+- **Branch:** `feature/command-timeline-v1.3.0`
+- **Version intent:** `1.2.3` / tag `v1.2.3`.
+- **Summary:** Adds Command Timeline entry actions: load the selected command
+  onto the focused pane input with Enter or a single click, Space to jump to a
+  command's output, Ctrl+C to copy the selected command, and a per-entry
+  context menu with copy command, copy output, and jump to output. Adds a pure
+  `CommandTimelineActionModel`, execution-generation tracking that makes a late
+  completion detectable, multi-line and large-load protection, and on-demand
+  output resolution.
+- **Documentation:** [Wiki changelog](Changelog#123--2026-08-03),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/CHANGELOG.md#123---2026-08-03),
+  [Phase 3 development notes](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/docs/development/command-timeline-phase3.md),
+  [Command Timeline user guide](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/docs/user/command-timeline.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/docs/current-progress.md).
+- **Boundary:** A load never executes, never reads the Windows clipboard, and is
+  never forwarded by input broadcast. No output cache, persistence, search,
+  filtering, telemetry, Release asset, installer, website, or screenshot change.
+
 ## 2026-08-02 — Command Timeline Phase 2 checkpoint
 
 - **Source:** [`e3033cced4f68ae6e50962b48c91eb432d3d0e17`](https://github.com/HelloThisWorld/winTerm/commit/e3033cced4f68ae6e50962b48c91eb432d3d0e17)

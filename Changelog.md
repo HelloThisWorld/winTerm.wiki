@@ -62,7 +62,9 @@ GitHub Release. Latest remains v1.2.0.
 [Canonical entry](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/CHANGELOG.md#123---2026-08-03) ·
 [Phase 3 notes](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/docs/development/command-timeline-phase3.md) ·
 [user guide](https://github.com/HelloThisWorld/winTerm/blob/08afcea737e21ca2d8b7f83704efe94601215c3f/docs/user/command-timeline.md) ·
-[source commit](https://github.com/HelloThisWorld/winTerm/commit/08afcea737e21ca2d8b7f83704efe94601215c3f)
+[source commit](https://github.com/HelloThisWorld/winTerm/commit/08afcea737e21ca2d8b7f83704efe94601215c3f) ·
+[PR #29](https://github.com/HelloThisWorld/winTerm/pull/29) ·
+[merged source](https://github.com/HelloThisWorld/winTerm/commit/5fd217238452b2f9fd4352629f86ffb7befd9b54)
 
 ## 1.2.2 — 2026-08-02
 

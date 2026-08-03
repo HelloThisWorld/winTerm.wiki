@@ -7,8 +7,9 @@ the Wiki explains their user-visible and engineering effect.
 ## 2026-08-04 — Command Timeline Phase 4 checkpoint
 
 - **Source:** [`c1426996372c5af0ba442eebf5603bad15a9135e`](https://github.com/HelloThisWorld/winTerm/commit/c1426996372c5af0ba442eebf5603bad15a9135e)
-- **Branch:** `feature/command-timeline-v1.3.0-phase4`, stacked on
-  `feature/command-timeline-v1.3.0` (Phase 3, not yet merged)
+- **Branch:** `feature/command-timeline-v1.3.0-phase4`, based on `main`
+  (Phase 3 was squash-merged to `main` as `5fd2172` through pull request #29)
+- **Pull request:** [#30 — feat: complete Command Timeline Phase 4 checkpoint](https://github.com/HelloThisWorld/winTerm/pull/30)
 - **Version intent:** `1.2.4` / tag `v1.2.4`.
 - **Summary:** Completes the in-memory Command Timeline surface. Adds pane-local
   literal case-insensitive search over each pane's bounded command-text index
@@ -33,6 +34,8 @@ the Wiki explains their user-visible and engineering effect.
 ## 2026-08-03 — Command Timeline Phase 3 checkpoint
 
 - **Source:** [`08afcea737e21ca2d8b7f83704efe94601215c3f`](https://github.com/HelloThisWorld/winTerm/commit/08afcea737e21ca2d8b7f83704efe94601215c3f)
+- **Pull request:** [#29 — feat: complete Command Timeline Phase 3 checkpoint](https://github.com/HelloThisWorld/winTerm/pull/29)
+- **Merged source:** [`5fd217238452b2f9fd4352629f86ffb7befd9b54`](https://github.com/HelloThisWorld/winTerm/commit/5fd217238452b2f9fd4352629f86ffb7befd9b54) (squash merge to `main`)
 - **Branch:** `feature/command-timeline-v1.3.0`
 - **Version intent:** `1.2.3` / tag `v1.2.3`.
 - **Summary:** Adds Command Timeline entry actions: load the selected command

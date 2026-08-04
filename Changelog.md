@@ -6,6 +6,16 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.0-beta1 - 2026-08-04
+
+First beta of the Command Timeline release: per-pane in-memory command
+history over OSC 133 with load-without-executing, filtering, copy/jump, and
+trustworthy status, plus automatic PowerShell shell integration. Feature
+content identical to 1.3.0-alpha4 after four alpha field-test rounds;
+channel advances to `beta`, package/file version 1.3.0.4. Published as a
+GitHub prerelease; listed on the winTerm website next to stable v1.2.0.
+Latest and WinGet keep pointing at v1.2.0.
+
 ## 1.3.0-alpha4 - 2026-08-04
 
 Fourth alpha prerelease: fixes the three alpha3 field reports — no antivirus

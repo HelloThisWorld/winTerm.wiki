@@ -4,6 +4,28 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-04 — winTerm 1.3.0-beta1 prerelease
+
+- **Source:** [`2a721715d8c375445221012c3acc384dc2212052`](https://github.com/HelloThisWorld/winTerm/commit/2a721715d8c375445221012c3acc384dc2212052)
+- **Branch:** `release/v1.3.0-beta1`, based on `main` at `c089caeb`
+  (1.3.0-alpha4 release metadata, pull request #37)
+- **Version intent:** `1.3.0-beta1` / tag `v1.3.0-beta1`, **channel `beta`**,
+  package/file version `1.3.0.4`.
+- **Summary:** First beta of the Command Timeline. Feature content is
+  identical to 1.3.0-alpha4, which passed local field testing across four
+  alpha rounds. The channel advances alpha → beta (About metadata channel
+  Beta), the README gains the Command Timeline and auto shell integration in
+  its feature list plus a stable/beta download split, and verify-version now
+  checks the README source version against release metadata while separately
+  pinning the stable wording to 1.2.0.
+- **Publication boundary:** `--prerelease --latest=false`, so
+  `/releases/latest` keeps resolving to v1.2.0 and WinGet skips the release.
+  Unlike the alphas, the beta **will be listed on `winterm-site`** next to the
+  stable v1.2.0 download. The Setup EXE is unsigned and says so.
+- **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/2a721715d8c375445221012c3acc384dc2212052/docs/releases/1.3.0-beta1.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/2a721715d8c375445221012c3acc384dc2212052/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/2a721715d8c375445221012c3acc384dc2212052/docs/current-progress.md).
+
 ## 2026-08-04 — winTerm 1.3.0-alpha4 prerelease
 
 - **Source:** [`a98c3e9e2a3aef0bddce6ba4cdc600291b6f82f5`](https://github.com/HelloThisWorld/winTerm/commit/a98c3e9e2a3aef0bddce6ba4cdc600291b6f82f5)

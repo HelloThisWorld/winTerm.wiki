@@ -4,6 +4,34 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-04 — Alpha3 field-report fixes
+
+- **Source:** [`2ecd3bc7d19a7e818dfccb4ee70ecb687de07c87`](https://github.com/HelloThisWorld/winTerm/commit/2ecd3bc7d19a7e818dfccb4ee70ecb687de07c87)
+- **Branch:** `fix/alpha3-feedback`, based on `main` at `ca371f78`
+  (1.3.0-alpha3 release metadata, pull request #35)
+- **Version intent:** fixes ahead of the next prerelease; version metadata
+  unchanged.
+- **Summary:** Fixes the three issues reported from local v1.3.0-alpha3
+  testing. The antivirus alert on every new PowerShell tab traced to
+  `Compatibility.ps1`: bisection showed the raw `File::Open` write in `touch`
+  combined with the native-dispatch blocks read as a write-then-execute
+  shape; file creation now goes through `New-Item` and the full module
+  imports clean on the engine that previously flagged it. Every completed
+  command displayed `? Unknown` because the Enter keypress heuristic that
+  supplies the command-executed transition never notified the lifecycle, so
+  the capability chain never read Full; the Enter path now reports
+  CommandExecuted for shell-established marks with non-empty input, restoring
+  ✓/✕ results and the Running state, covered by a new end-to-end keypress
+  test. Timeline rows now carry a full-command tooltip, and the Unknown
+  status explains itself on hover.
+- **Validation:** module bisect and clean import verified in both shells,
+  `touch` behavior verified (create, timestamp update, no truncation), and
+  the command-timeline, visual-progress, privacy, version, release-workflow,
+  CI-classification, and Smoke gates all pass. Compiled Control tests,
+  including the new `EnterKeypressSuppliesExecutedTransition`, run in the
+  pull request validation cycle.
+- **Documentation:** [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/2ecd3bc7d19a7e818dfccb4ee70ecb687de07c87/CHANGELOG.md).
+
 ## 2026-08-04 — winTerm 1.3.0-alpha3 prerelease
 
 - **Source:** [`9f8198cf247190903e6a3fdce08d058c8b4b025f`](https://github.com/HelloThisWorld/winTerm/commit/9f8198cf247190903e6a3fdce08d058c8b4b025f)

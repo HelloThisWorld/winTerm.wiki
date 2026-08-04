@@ -4,6 +4,34 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-04 — Alpha2 field-report fixes
+
+- **Source:** [`09bd1b5f19f05a9e5ae8bf41453e25feba62dd98`](https://github.com/HelloThisWorld/winTerm/commit/09bd1b5f19f05a9e5ae8bf41453e25feba62dd98)
+- **Branch:** `fix/alpha2-feedback`, based on `main` at `e225933e` (1.3.0-alpha2
+  release metadata, pull request #33)
+- **Version intent:** fixes ahead of `1.3.0-alpha3`; version metadata unchanged.
+- **Summary:** Fixes the five issues reported from local v1.3.0-alpha2 testing.
+  The shell integration module wrote its string terminator as a PowerShell
+  single-quoted `'\'` — two literal characters — leaving one stray backslash
+  on screen per emitted sequence, and wrote its marks as console side effects,
+  which the host prints before a prompt function's returned text, so the
+  command-start mark landed before the visible prompt: the Timeline recorded
+  the whole prompt line and Load inserted the prompt path. The wrapper now
+  returns one string with the marks embedded in FinalTerm order and a
+  single-character terminator. The progress state machine no longer shows a
+  bar for `133;B` (composing input), so an idle integrated prompt stays
+  quiet; the lifecycle model no longer creates a Timeline entry at `133;B`,
+  removing the phantom `Command text unavailable / Running` row; and
+  selection-only Timeline updates reuse the existing rows, removing the
+  arrow-key/hover jitter. A module component blocked by antivirus at parse
+  time is now skipped silently and recorded in diagnostics.
+- **Validation:** SettingsModel winTerm TAEF classes 44/44, Control
+  `CommandTimelineTests` 43/43 on fresh builds, both test projects x64
+  Release exit 0, live-session prompt bytes verified in FinalTerm order,
+  and all eight repository gates pass.
+- **Documentation:** [PowerShell integration](https://github.com/HelloThisWorld/winTerm/blob/09bd1b5f19f05a9e5ae8bf41453e25feba62dd98/docs/powershell-integration.md)
+  and [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/09bd1b5f19f05a9e5ae8bf41453e25feba62dd98/CHANGELOG.md).
+
 ## 2026-08-04 — winTerm 1.3.0-alpha2 prerelease
 
 - **Source:** [`1202129f6d89627b5ac1bd8baa801dcfe3e81232`](https://github.com/HelloThisWorld/winTerm/commit/1202129f6d89627b5ac1bd8baa801dcfe3e81232)

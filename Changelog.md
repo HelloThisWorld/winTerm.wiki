@@ -6,6 +6,17 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.0-alpha4 - 2026-08-04
+
+Fourth alpha prerelease: fixes the three alpha3 field reports — no antivirus
+alert when opening a PowerShell tab (the write-then-execute heuristic shape
+in `touch` is gone), completed commands resolve to ✓/✕ instead of staying
+`? Unknown` (the Enter keypress now reports the executed transition to the
+lifecycle), and Timeline rows carry a full-command tooltip with an
+explanation on the Unknown status. Package/file version 1.3.0.3. Published as
+a GitHub prerelease only: Latest stays v1.2.0, no winTerm website listing,
+no WinGet submission.
+
 ## 1.3.0-alpha3 - 2026-08-04
 
 Third alpha prerelease: fixes the five alpha2 field reports — no more stray

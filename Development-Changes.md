@@ -4,6 +4,30 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-04 — winTerm 1.3.0-beta2 prerelease
+
+- **Source:** [`39193206c`](https://github.com/HelloThisWorld/winTerm/commit/39193206c) (pull request #40) on `main`,
+  carrying the prompt exit code fix
+  [`a6ec9a415`](https://github.com/HelloThisWorld/winTerm/commit/a6ec9a415) (pull request #39)
+- **Version:** `1.3.0-beta2` / tag `v1.3.0-beta2`, channel `beta`,
+  package/file version `1.3.0.5`.
+- **Summary:** Second beta of the Command Timeline release. Producing the
+  website screenshots against the published beta1 build surfaced that every
+  Timeline entry reported `✓ Succeeded`: the prompt wrapper executed
+  `Get-Module` before reading `$?`, so `Get-WinTermExitCode` always received
+  a success. The wrapper now captures `$?` as its first statement and passes
+  it into `Invoke-WinTermPrompt -LastSuccess`; the shell integration suite
+  gained an installed-wrapper regression test covering the first-prompt,
+  success, cmdlet-failure, native-failure, and recovery sequences (verified
+  red on the unfixed module).
+- **Publication boundary:** `--prerelease --latest=false`, so
+  `/releases/latest` keeps resolving to v1.2.0 and WinGet skips the release.
+  The beta is listed on `winterm-site` next to the stable v1.2.0 download.
+  The Setup EXE is unsigned and says so.
+- **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/39193206c/docs/releases/1.3.0-beta2.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/39193206c/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/39193206c/docs/current-progress.md).
+
 ## 2026-08-04 — winTerm 1.3.0-beta1 prerelease
 
 - **Source:** [`2a721715d8c375445221012c3acc384dc2212052`](https://github.com/HelloThisWorld/winTerm/commit/2a721715d8c375445221012c3acc384dc2212052)

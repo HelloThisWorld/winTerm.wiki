@@ -6,6 +6,17 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.0-beta2 - 2026-08-04
+
+Second beta of the Command Timeline release: fixes the beta1 defect where
+every Timeline entry reported Succeeded. The PowerShell prompt wrapper ran
+`Get-Module` before reading `$?`, so the finished mark always carried exit
+code 0; the wrapper now captures `$?` first, and failed cmdlets report exit
+code 1 while native commands report their real exit codes. Otherwise
+identical to beta1; package/file version 1.3.0.5. Published as a GitHub
+prerelease; listed on the winTerm website next to stable v1.2.0. Latest and
+WinGet keep pointing at v1.2.0.
+
 ## 1.3.0-beta1 - 2026-08-04
 
 First beta of the Command Timeline release: per-pane in-memory command

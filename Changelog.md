@@ -6,6 +6,17 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.0-alpha3 - 2026-08-04
+
+Third alpha prerelease: fixes the five alpha2 field reports — no more stray
+backslashes at the prompt, the Timeline records exactly the typed command
+(marks embedded in the returned prompt string in FinalTerm order), no
+progress bar at an idle prompt, no phantom `Command text unavailable` row,
+no row jitter on selection, and silent degradation when antivirus blocks a
+module component. Package/file version 1.3.0.2. Published as a GitHub
+prerelease only: Latest stays v1.2.0, no winTerm website listing, no WinGet
+submission.
+
 ## 1.3.0-alpha2 - 2026-08-04
 
 Second alpha prerelease: fixes the four alpha1 field reports — the Command

@@ -4,6 +4,35 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-04 — Alpha1 field-report fixes
+
+- **Source:** [`f3697b8c30776b7eb031b35bd29adac20d43c2a4`](https://github.com/HelloThisWorld/winTerm/commit/f3697b8c30776b7eb031b35bd29adac20d43c2a4)
+- **Branch:** `fix/alpha1-feedback`, based on `main` at `ed70755` (pull request #31)
+- **Version intent:** fixes ahead of `1.3.0-beta1`; version metadata unchanged.
+- **Summary:** Fixes the four issues reported from local v1.3.0-alpha1 testing.
+  The Command Timeline handle is now a thin auto-hiding strip flush against the
+  terminal's left edge that widens on hover, focus, or while the overlay is
+  open, instead of a floating button that covered terminal content. A pointer
+  press on the terminal area now light-dismisses an open overlay. The Visual
+  Progress recognition engine no longer claims ownership from a bare
+  product-name mention (a `dir` listing containing `.gradle` previously started
+  a bar that never stopped), no longer rematches arbitrary records under an
+  established claim, structurally clears a still-running provider bar after two
+  consecutive ordinary records, and no longer reads slashed dates as
+  completed/total meters. Bare PowerShell profile commandlines are now
+  rewritten at connection creation to import the packaged `winTerm.Shell`
+  module, so OSC 133 marks and the Command Timeline work out of the box; the
+  rewrite is gated by the new per-profile setting
+  `"shellIntegration.autoInject"` (default `true`) and refuses every customized
+  invocation.
+- **Validation:** `SettingsModel` winTerm TAEF classes 44/44, Control
+  `CommandTimelineTests` 43/43, `TerminalAppLib` and `Control.UnitTests` x64
+  Release builds clean, and the command-timeline, visual-progress, privacy,
+  version, release-workflow, CI-classification, and Smoke gates all pass.
+- **Documentation:** [PowerShell integration](https://github.com/HelloThisWorld/winTerm/blob/f3697b8c30776b7eb031b35bd29adac20d43c2a4/docs/powershell-integration.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/f3697b8c30776b7eb031b35bd29adac20d43c2a4/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/f3697b8c30776b7eb031b35bd29adac20d43c2a4/docs/current-progress.md).
+
 ## 2026-08-04 — winTerm 1.3.0-alpha1 prerelease
 
 - **Source:** [`cdfa02be0ac0f9f3c7ba8bd34200854323dbf130`](https://github.com/HelloThisWorld/winTerm/commit/cdfa02be0ac0f9f3c7ba8bd34200854323dbf130)

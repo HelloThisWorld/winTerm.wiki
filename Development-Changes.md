@@ -4,6 +4,27 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-04 — winTerm 1.3.0-alpha2 prerelease
+
+- **Source:** [`1202129f6d89627b5ac1bd8baa801dcfe3e81232`](https://github.com/HelloThisWorld/winTerm/commit/1202129f6d89627b5ac1bd8baa801dcfe3e81232)
+- **Branch:** `release/v1.3.0-alpha2`, based on `main` at `18310e9f`
+  (alpha1 field-report fixes, pull request #32)
+- **Version intent:** `1.3.0-alpha2` / tag `v1.3.0-alpha2`, channel `alpha`,
+  package/file version `1.3.0.1`.
+- **Summary:** Promotes the four alpha1 field-report fixes to a second
+  installable alpha. This commit only moves release metadata: application
+  version `1.3.0-alpha2`, module prerelease suffix `alpha2`, package version
+  advanced to `1.3.0.1` so alpha binaries stay distinguishable, and the
+  version literals pinned by the verification scripts.
+- **Publication boundary:** The release workflow marks any non-stable channel
+  `--prerelease --latest=false`, so `/releases/latest` keeps resolving to
+  v1.2.0. The alpha is deliberately **not** listed on `winterm-site` and is
+  **not** submitted to WinGet. The Setup EXE is unsigned and says so in its
+  release notes.
+- **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/1202129f6d89627b5ac1bd8baa801dcfe3e81232/docs/releases/1.3.0-alpha2.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/1202129f6d89627b5ac1bd8baa801dcfe3e81232/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/1202129f6d89627b5ac1bd8baa801dcfe3e81232/docs/current-progress.md).
+
 ## 2026-08-04 — Alpha1 field-report fixes
 
 - **Source:** [`f3697b8c30776b7eb031b35bd29adac20d43c2a4`](https://github.com/HelloThisWorld/winTerm/commit/f3697b8c30776b7eb031b35bd29adac20d43c2a4)

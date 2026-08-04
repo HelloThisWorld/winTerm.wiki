@@ -6,6 +6,17 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.0-alpha2 - 2026-08-04
+
+Second alpha prerelease: fixes the four alpha1 field reports — the Command
+Timeline handle is now a thin auto-hiding strip, clicking the terminal
+light-dismisses an open Timeline, the Visual Progress bar no longer sticks
+after ordinary output such as `dir`, and bare PowerShell profiles now get
+shell integration automatically so typed commands appear in the Timeline
+(per-profile setting `"shellIntegration.autoInject"`, default `true`).
+Package/file version 1.3.0.1. Published as a GitHub prerelease only: Latest
+stays v1.2.0, no winTerm website listing, no WinGet submission.
+
 ## 1.3.0-alpha1 — 2026-08-04
 
 **Status:** Alpha prerelease for local testing. Published as a GitHub

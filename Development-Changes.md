@@ -4,6 +4,34 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-05 — Visual Progress one-shot shell launch fallback
+
+- **Source:** [`baf6f8a87`](https://github.com/HelloThisWorld/winTerm/commit/baf6f8a87) (pull request #41)
+- **Branch:** `fix/visual-progress-shell-fallback-one-shot`, based on `main`
+  at `39193206c` (1.3.0-beta2 release metadata, pull request #40)
+- **Version intent:** fix ahead of the next prerelease; version metadata
+  unchanged.
+- **Summary:** Long-running commands no longer loop the Visual Progress
+  rainbow animation forever. The OSC 133 `CommandExecuted` fallback used to
+  stay Indeterminate/Running until `CommandFinished`, so k9s, vim, top,
+  FastAPI/uvicorn, Spring Boot, Node dev servers, `tail -f`, and
+  `kubectl port-forward` animated for their whole lifetime. The fallback is
+  now a bounded one-shot launch indication scoped by a shell command
+  generation (no command-name or process-name heuristics): the comet makes
+  one 1,800 ms traversal, driven by a one-shot compositor batch rather than
+  a timer or polling loop, and the overlay then hides with a silent
+  Hidden/Running snapshot. Stale completions cannot affect a newer command,
+  alternate-screen churn and pane rehydration cannot replay a consumed
+  launch, and an expired fallback cannot resurrect after a CLI provider or
+  explicit OSC 9;4 owner clears. Explicit progress, recognized providers,
+  short-lived commands, and the success/error/cancelled presentations keep
+  their existing behavior. Four new TAEF tests cover the generation and
+  expiration semantics (48/48 passing), and the smoke fixture gains
+  long-running and alternate-screen cases.
+- **Documentation:** [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/baf6f8a87/CHANGELOG.md)
+  and the [Phase 2 development document](https://github.com/HelloThisWorld/winTerm/blob/baf6f8a87/docs/development/visual-progress-phase2.md)
+  ("Bounded shell launch fallback").
+
 ## 2026-08-04 — winTerm 1.3.0-beta2 prerelease
 
 - **Source:** [`39193206c`](https://github.com/HelloThisWorld/winTerm/commit/39193206c) (pull request #40) on `main`,

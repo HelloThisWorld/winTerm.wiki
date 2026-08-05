@@ -6,6 +6,17 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## Unreleased
+
+Pending fix (pull request #41, not part of any published release): the
+Visual Progress Shell Integration fallback becomes a bounded one-shot launch
+indication, so long-running commands (k9s, vim, top, FastAPI/uvicorn, Spring
+Boot, Node dev servers, `tail -f`, `kubectl port-forward`) no longer loop the
+rainbow animation forever. One comet traversal plays per command, then the
+overlay hides while output continues; real provider and explicit OSC 9;4
+progress, short commands, and result presentations are unchanged. See the
+[Development Changes ledger](Development-Changes) for the engineering record.
+
 ## 1.3.0-beta2 - 2026-08-04
 
 Second beta of the Command Timeline release: fixes the beta1 defect where

@@ -4,6 +4,30 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-05 — winTerm 1.3.0-beta3 prerelease
+
+- **Source:** [`feb2687e5`](https://github.com/HelloThisWorld/winTerm/commit/feb2687e5) (pull request #42)
+- **Branch:** `release/v1.3.0-beta3`, carrying the one-shot launch fallback
+  fix [`baf6f8a87`](https://github.com/HelloThisWorld/winTerm/commit/baf6f8a87)
+  (pull request #41), based on `main` at `39193206c` (1.3.0-beta2 release
+  metadata, pull request #40)
+- **Version intent:** `1.3.0-beta3` / tag `v1.3.0-beta3`, channel `beta`,
+  package/file version `1.3.0.6`.
+- **Summary:** Third beta of the Command Timeline release, fixing the beta2
+  field report that long-running commands (k9s, vim, top, FastAPI/uvicorn,
+  Spring Boot, Node dev servers, `tail -f`, `kubectl port-forward`) animate
+  the Visual Progress rainbow bar forever. The OSC 133 launch fallback is now
+  a bounded one-shot launch indication scoped by a shell command generation;
+  everything else is identical to beta2.
+- **Publication boundary:** `--prerelease --latest=false`, so
+  `/releases/latest` keeps resolving to v1.2.0 and WinGet skips the release.
+  The beta is listed on `winterm-site` next to the stable v1.2.0 download.
+  The Setup EXE is unsigned and says so. Tag pushed 2026-08-05; the release
+  workflow publishes the assets after its draft gates pass.
+- **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/feb2687e5/docs/releases/1.3.0-beta3.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/feb2687e5/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/feb2687e5/docs/current-progress.md).
+
 ## 2026-08-05 — Visual Progress one-shot shell launch fallback
 
 - **Source:** [`baf6f8a87`](https://github.com/HelloThisWorld/winTerm/commit/baf6f8a87) (pull request #41)

@@ -6,16 +6,19 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
-## Unreleased
+## 1.3.0-beta3 - 2026-08-05
 
-Pending fix (pull request #41, not part of any published release): the
-Visual Progress Shell Integration fallback becomes a bounded one-shot launch
-indication, so long-running commands (k9s, vim, top, FastAPI/uvicorn, Spring
-Boot, Node dev servers, `tail -f`, `kubectl port-forward`) no longer loop the
-rainbow animation forever. One comet traversal plays per command, then the
-overlay hides while output continues; real provider and explicit OSC 9;4
-progress, short commands, and result presentations are unchanged. See the
-[Development Changes ledger](Development-Changes) for the engineering record.
+Third beta of the Command Timeline release: fixes the beta2 field report
+that long-running commands loop the Visual Progress rainbow animation
+forever. The OSC 133 launch fallback is now a bounded one-shot launch
+indication — one comet traversal per command, then the overlay hides while
+output continues; k9s, vim, top, FastAPI/uvicorn, Spring Boot, Node dev
+servers, `tail -f`, and `kubectl port-forward` no longer animate for their
+whole lifetime. Real provider and explicit OSC 9;4 progress, short commands,
+and result presentations are unchanged. Otherwise identical to beta2;
+package/file version 1.3.0.6. Published as a GitHub prerelease; listed on
+the winTerm website next to stable v1.2.0. Latest and WinGet keep pointing
+at v1.2.0.
 
 ## 1.3.0-beta2 - 2026-08-04
 

@@ -22,8 +22,9 @@ the Wiki explains their user-visible and engineering effect.
 - **Publication boundary:** `--prerelease --latest=false`, so
   `/releases/latest` keeps resolving to v1.2.0 and WinGet skips the release.
   The beta is listed on `winterm-site` next to the stable v1.2.0 download.
-  The Setup EXE is unsigned and says so. Tag pushed 2026-08-05; the release
-  workflow publishes the assets after its draft gates pass.
+  The Setup EXE is unsigned and says so. Published 2026-08-05 14:01 UTC
+  after all draft gates passed
+  ([release](https://github.com/HelloThisWorld/winTerm/releases/tag/v1.3.0-beta3)).
 - **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/feb2687e5/docs/releases/1.3.0-beta3.md),
   [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/feb2687e5/CHANGELOG.md),
   and [current progress](https://github.com/HelloThisWorld/winTerm/blob/feb2687e5/docs/current-progress.md).

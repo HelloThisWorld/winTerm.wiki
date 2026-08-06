@@ -4,6 +4,57 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-06 — Japanese README (`README.ja.md`)
+
+- **Source:** [`0ccac1d0c`](https://github.com/HelloThisWorld/winTerm/commit/0ccac1d0c) (pull request #43)
+- **Branch:** `docs/japanese-readme`, based on `main` at `9dc2c54c2`
+  (1.3.0-beta3 release metadata, pull request #42)
+- **Version intent:** none. Documentation only; no application code,
+  resource, or version file changed, and no release was produced. The
+  repository changelog records this under `Unreleased` rather than
+  fabricating a version.
+- **Summary:** Added `README.ja.md` as a maintained Japanese counterpart to
+  the English README, plus a language selector at the top of both files
+  (`README.md` links to `README.ja.md`, and back). The translation mirrors
+  the English original section for section — download channels, distribution
+  formats, core features, portable mode, build and test commands, privacy
+  and security, code signing policy, license and upstream, and support — and
+  links to the Japanese website at <https://winterm.dev/ja/>.
+- **Fidelity:** Commands, filenames, executable names, JSON setting names,
+  version strings, keyboard shortcuts, paths, release URLs, and relative
+  documentation links are preserved verbatim; the single PowerShell code
+  block is byte-identical to the English one. Facts derive from the current
+  README: source version `1.3.0-beta3`, latest stable `1.2.0`, the
+  `v1.3.0-beta3` prerelease, `SHA256SUMS.txt`, and the pinned upstream
+  baseline `release-1.25@1cea42d433253d95c4487a3037db48197b5e72f4`.
+- **Disclosures:** Nothing was softened for promotion. The unsigned
+  installer and SmartScreen warning, the checksum verification step, the
+  "not Authenticode-signed" status, the exact SignPath attribution sentence,
+  the signing roles and manual-approval requirement, the Microsoft
+  non-affiliation disclaimer, and the full privacy no-collection list are all
+  carried over. Links to English-only documentation are labelled （英語）, and
+  the README states that winTerm-specific new features still display some
+  English text, matching the actual `ja-JP` resource coverage (1303 of 1421
+  keys, with all 25 Command Timeline keys untranslated).
+- **Validation:** `scripts/winterm/verify-version.ps1` gained eleven checks
+  covering the two language links, the website link, both version
+  references, the checksum filename, the signing disclosures, the SignPath
+  attribution, the non-affiliation disclaimer, and the upstream baseline;
+  the script passes. `scripts/winterm/test-ci-classification.ps1` passes.
+  All 21 relative links in `README.ja.md` resolve, and the file is UTF-8
+  with LF endings and no BOM.
+- **Build cost:** `README.ja.md` was added to the documentation allowlist in
+  `scripts/winterm/ci/ChangeClassification.psm1`. The pull request carries no
+  `build` label and classifies as `validation-only`
+  (`RunReleaseDelivery: False`), so the native build workflow does not run.
+- **Related website change:** the Japanese pages this README links to are
+  added in [`winterm-site` pull request #10](https://github.com/HelloThisWorld/winterm-site/pull/10).
+- **Documentation:** [`README.ja.md`](https://github.com/HelloThisWorld/winTerm/blob/0ccac1d0c/README.ja.md),
+  [`README.md`](https://github.com/HelloThisWorld/winTerm/blob/0ccac1d0c/README.md),
+  and [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/0ccac1d0c/CHANGELOG.md).
+- **Pending:** this entry records the branch commit. It must be updated to
+  the final merge or squash SHA once pull request #43 lands.
+
 ## 2026-08-05 — winTerm 1.3.0-beta3 prerelease
 
 - **Source:** [`feb2687e5`](https://github.com/HelloThisWorld/winTerm/commit/feb2687e5) (pull request #42)

@@ -52,8 +52,21 @@ the Wiki explains their user-visible and engineering effect.
 - **Documentation:** [`README.ja.md`](https://github.com/HelloThisWorld/winTerm/blob/0ccac1d0c/README.ja.md),
   [`README.md`](https://github.com/HelloThisWorld/winTerm/blob/0ccac1d0c/README.md),
   and [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/0ccac1d0c/CHANGELOG.md).
-- **Pending:** this entry records the branch commit. It must be updated to
-  the final merge or squash SHA once pull request #43 lands.
+- **Follow-up:** [`776edb633`](https://github.com/HelloThisWorld/winTerm/commit/776edb633)
+  restored `scripts/winterm/verify-version.ps1` to ASCII-only literals. The
+  Japanese phrases embedded there made it the only non-ASCII PowerShell file
+  in the repository, and `Test-PowerShellSyntax` parses scripts with
+  `Parser::ParseFile`, which decodes a BOM-less file using the host's active
+  code page. That corrupted the literals on the CI runner and failed quick
+  validation, while the file parsed cleanly on a UTF-8 host. The checks now
+  assert the same facts through the ASCII tokens the Japanese prose contains,
+  plus three guards that keep an English or mis-encoded copy from passing: no
+  UTF-8 BOM, strict UTF-8 decoding, and more than 500 kana and kanji
+  characters (currently 2713).
+- **CI:** `Classify exact change set`, `Quick source and smoke validation`,
+  and `ci-gate` all pass; both native build jobs report `skipping`.
+- **Pending:** this entry records the branch head `776edb633`. It must be
+  updated to the final merge or squash SHA once pull request #43 lands.
 
 ## 2026-08-05 — winTerm 1.3.0-beta3 prerelease
 

@@ -50,6 +50,13 @@ the Wiki explains their user-visible and engineering effect.
 - **Deferred:** scrollbar overview markers and the winTerm-specific search
   UI redesign (Phase 2), performance hardening and large-scrollback
   optimization (Phase 3), per the roadmap.
+- **Follow-up:** [`9f4a9183c`](https://github.com/HelloThisWorld/winTerm/commit/9f4a9183c)
+  fixed the two new tests after the first local TAEF run: the layered
+  ActionMap scenario now mirrors the modern defaults.json shape (in-box
+  legacy `command`+`keys` entries do not resolve through
+  `GetActionByKeyChord`), and the all-match span assertion expects the
+  exclusive end column reported by `TextBuffer::SearchText`. Both suites
+  then pass 20/20 locally (x64 Release).
 - **Documentation:** [`CHANGELOG.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/CHANGELOG.md),
   [`docs/user/keyboard-shortcuts.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/docs/user/keyboard-shortcuts.md),
   and [`docs/current-progress.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/docs/current-progress.md).

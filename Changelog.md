@@ -6,6 +6,19 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.1 - 2026-08-11
+
+Engineering checkpoint, Pane Search Phase 1: `Ctrl+F` opens Find in the
+active pane only, with `Ctrl+Shift+F` retained as a compatibility alias and
+both chords remappable. The existing Microsoft Terminal search pipeline is
+reused unchanged — live search over the pane's scrollback on every
+keystroke, all matches highlighted at once, Enter/Shift+Enter navigation
+with wrap-around, Esc cleanup, search input isolated from the shell, and
+per-pane search state across splits. Includes the previously unreleased
+Japanese README documentation work. Like the v1.2.1–v1.2.4 checkpoints,
+nothing is published: no GitHub Release, website, or WinGet change; Latest
+keeps pointing at v1.2.0 and v1.3.0-beta3 stays the newest prerelease.
+
 ## 1.3.0-beta3 - 2026-08-05
 
 Third beta of the Command Timeline release: fixes the beta2 field report

@@ -4,6 +4,56 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-11 — Pane Search Phase 1: active-pane Ctrl+F search (`v1.3.1` checkpoint)
+
+- **Source:** [`0852526f6`](https://github.com/HelloThisWorld/winTerm/commit/0852526f6) (pull request #44)
+- **Branch:** `feature/v1.3.1-pane-search-phase1`, based on `main` at
+  `4753fba68` (Japanese README, pull request #43)
+- **Version intent:** engineering checkpoint `1.3.1`, following the
+  v1.2.1–v1.2.4 convention: stable channel, no prerelease suffix, package
+  version `1.3.1.0`, and the `v1.3.1` tag added to the release workflow's
+  checkpoint-tag list so a pushed checkpoint tag runs quick validation only
+  and can never publish artifacts. Not a published release; Latest and
+  WinGet keep pointing at v1.2.0, and v1.3.0-beta3 remains the newest
+  published prerelease.
+- **Summary:** `Ctrl+F` now opens Find in the active pane. `defaults.json`
+  gains `{ "keys": "ctrl+f", "id": "Terminal.FindText" }`, and
+  `Ctrl+Shift+F` stays bound as a compatibility alias; both chords remain
+  ordinary remappable keybindings, so `ctrl+f` can be unbound to restore a
+  raw `^F` for terminal applications. The root cause of "Ctrl+F does
+  nothing" was simply that no default binding existed — the chord fell
+  through the ActionMap and reached the shell as `^F`.
+- **Architecture:** the mature upstream search pipeline is reused end to
+  end — the pane-local `SearchBoxControl` overlay,
+  `ControlCore::Search`, `Search`/`TextBuffer::SearchText`, and renderer
+  search highlights — giving live search over the pane's scrollback with
+  every match highlighted at once, Enter/Shift+Enter navigation with
+  wrap-around, Esc cleanup through `ClearSearch()`, search-box input
+  isolation from the shell, and per-`TermControl` state so split panes
+  never share search state. Active-pane routing flows through the existing
+  pane model: `_HandleFind` → focused `Tab` →
+  `GetActiveTerminalControl()` → `CreateSearchBoxControl()`. No second
+  search engine, index, or buffer copy was introduced, and a closed search
+  performs no recurring background work.
+- **Tests:** `KeyBindingsTests::FindDefaultShortcutsAndUserOverride`
+  verifies both default chords resolve to `ShortcutAction::Find` and that a
+  user unbind of `ctrl+f` keeps the alias bound. Three new
+  `ControlCoreTests` cover all-match highlight spans with
+  case-insensitive/case-sensitive/no-match/empty-needle behavior,
+  navigation wrap-around plus `ClearSearch()` cleanup, and search-state
+  isolation across two independent cores.
+- **Validation:** `verify-version.ps1`, `verify-branding.ps1`, and
+  `test.ps1 -Suite Smoke -Configuration Release -Platform x64` all pass
+  locally; the pull request carries no `build` label, so CI runs quick
+  validation only. Compiled TAEF results are recorded in the pull request
+  conversation.
+- **Deferred:** scrollbar overview markers and the winTerm-specific search
+  UI redesign (Phase 2), performance hardening and large-scrollback
+  optimization (Phase 3), per the roadmap.
+- **Documentation:** [`CHANGELOG.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/CHANGELOG.md),
+  [`docs/user/keyboard-shortcuts.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/docs/user/keyboard-shortcuts.md),
+  and [`docs/current-progress.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/docs/current-progress.md).
+
 ## 2026-08-06 — Japanese README (`README.ja.md`)
 
 - **Source:** [`0ccac1d0c`](https://github.com/HelloThisWorld/winTerm/commit/0ccac1d0c) (pull request #43)

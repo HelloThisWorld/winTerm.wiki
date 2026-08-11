@@ -55,8 +55,15 @@ the Wiki explains their user-visible and engineering effect.
   ActionMap scenario now mirrors the modern defaults.json shape (in-box
   legacy `command`+`keys` entries do not resolve through
   `GetActionByKeyChord`), and the all-match span assertion expects the
-  exclusive end column reported by `TextBuffer::SearchText`. Both suites
-  then pass 20/20 locally (x64 Release).
+  exclusive end column reported by `TextBuffer::SearchText`.
+  [`525497eba`](https://github.com/HelloThisWorld/winTerm/commit/525497eba)
+  then realigned `DeserializationTests::FragmentActionNoKeys`, which had
+  proved "a fragment cannot bind keys" by asserting Ctrl+F resolved to
+  nothing — valid only while the chord was unbound in the defaults; it now
+  asserts the chord still resolves to the in-box Find action rather than
+  the fragment's. Final local results (x64 Release): KeyBindingsTests
+  20/20, ControlCoreTests 20/20, full Control DLL 77/77, full
+  SettingsModel DLL 244/244.
 - **Documentation:** [`CHANGELOG.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/CHANGELOG.md),
   [`docs/user/keyboard-shortcuts.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/docs/user/keyboard-shortcuts.md),
   and [`docs/current-progress.md`](https://github.com/HelloThisWorld/winTerm/blob/0852526f6/docs/current-progress.md).

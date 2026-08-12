@@ -6,6 +6,21 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.2 - 2026-08-12
+
+Engineering checkpoint, Pane Search Phase 2: search UX and the scrollbar
+overview. The pane-local search box is restyled to the winTerm compact
+overlay language with a `current / total` counter and adapts to narrow
+panes while keeping the input and close button usable. The scrollbar shows
+a search overview while search is open — one marker per matching buffer
+row across the full scrollback, same-row occurrences deduplicated, the
+current match's row drawn wider — independent of the `ShowMarks` setting,
+which keeps gating generic marks (default off). Closing search removes the
+overview; a hidden scrollbar is respected; split panes stay fully
+isolated; no timers or polling. Like the other checkpoints, nothing is
+published: Latest keeps pointing at v1.2.0 and v1.3.0-beta3 stays the
+newest prerelease.
+
 ## 1.3.1 - 2026-08-11
 
 Engineering checkpoint, Pane Search Phase 1: `Ctrl+F` opens Find in the

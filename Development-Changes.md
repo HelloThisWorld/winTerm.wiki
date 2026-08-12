@@ -4,6 +4,61 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-12 — Pane Search Phase 2: search UX and scrollbar overview (`v1.3.2` checkpoint)
+
+- **Source:** [`740ff18f7`](https://github.com/HelloThisWorld/winTerm/commit/740ff18f7) (pull request #45)
+- **Branch:** `feature/v1.3.2-pane-search-phase2`, based on `main` at
+  `8015963ad` (Pane Search Phase 1 checkpoint, pull request #44)
+- **Version intent:** engineering checkpoint `1.3.2`, same mechanism as
+  v1.3.1: stable channel, no prerelease suffix, package version `1.3.2.0`,
+  and `v1.3.2` appended to the release workflow's checkpoint-tag lists so a
+  pushed checkpoint tag runs quick validation only. Not a published
+  release; Latest and WinGet keep pointing at v1.2.0, and v1.3.0-beta3
+  remains the newest published prerelease.
+- **Summary:** the Phase 1 functional search becomes the winTerm search
+  experience. `SearchBoxControl` is restyled in place to the winTerm
+  compact overlay language — search glyph, input, `current / total`
+  counter, case/regex toggles, previous/next, close, at 27px chrome
+  density with theme-aware `SystemControl*` brushes and the 8px overlay
+  radius — and adapts to narrow panes through width-driven
+  Normal/Compact/Minimal layout states that always keep the input and the
+  close button usable. The scrollbar shows a search overview while search
+  is open: one right-aligned pip per matching buffer row across the full
+  scrollback (same-row occurrences deduplicated; the counter stays
+  occurrence-based), with the current match's row drawn at double width
+  into the bitmap's empty center stripe.
+- **ShowMarks decoupling:** the mark surface now renders when generic
+  marks are enabled or a search is open; generic shell/prompt marks keep
+  obeying `ShowMarks` (default off) while search pips render whenever the
+  search box is open. Closing search removes only the search pips and
+  collapses a search-only canvas; a deliberately hidden scrollbar is
+  respected through a zero-dimension guard — search stays fully functional
+  without the overview. Refreshes ride the existing throttled scrollbar
+  update path, now also on plain navigation so the emphasized pip tracks
+  the search core; no timers, no polling, and a closed search performs no
+  marker work.
+- **Architecture:** no second search engine, canvas, renderer, or marker
+  database. `ControlCore::SearchCurrentMatchRow()` projects the searcher's
+  focused index onto its buffer row; the new pure `SearchUxHelpers.h`
+  carries the layout thresholds, the mark-surface eligibility rule, and
+  the distinct-row enumeration shared by the drawing code and the tests.
+  In-terminal focused-match rendering was already native
+  (AtlasEngine `highlightFocus` colors) and is retained untouched.
+- **Tests:** four new `ControlCoreTests` — invalid-regex error state with
+  no stale results, current-match row tracking through navigation and
+  wrap-around, same-row occurrence deduplication (3 occurrences → 1
+  overview row), and the helper contracts including the ShowMarks × search
+  eligibility matrix. Full `Control.Unit.Tests.dll` passes 81/81 and the
+  Phase 1 `KeyBindingsTests` regression passes 20/20 locally (x64
+  Release). `verify-version`, `verify-branding`, `test-release-workflow`,
+  and the Smoke suite all pass.
+- **Deferred:** Phase 3 performance work (debounce, large-scrollback
+  optimization, caching, worker threads); clickable or hoverable markers
+  and result previews remain out of scope.
+- **Documentation:** [`CHANGELOG.md`](https://github.com/HelloThisWorld/winTerm/blob/740ff18f7/CHANGELOG.md),
+  [`docs/user/keyboard-shortcuts.md`](https://github.com/HelloThisWorld/winTerm/blob/740ff18f7/docs/user/keyboard-shortcuts.md),
+  and [`docs/current-progress.md`](https://github.com/HelloThisWorld/winTerm/blob/740ff18f7/docs/current-progress.md).
+
 ## 2026-08-11 — Pane Search Phase 1: active-pane Ctrl+F search (`v1.3.1` checkpoint)
 
 - **Source:** [`0852526f6`](https://github.com/HelloThisWorld/winTerm/commit/0852526f6) (pull request #44)

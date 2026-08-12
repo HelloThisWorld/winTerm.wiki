@@ -4,6 +4,59 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-12 — Pane Search Phase 3: performance and edge-case hardening (`v1.3.3` checkpoint)
+
+- **Source:** [`cc8f82774`](https://github.com/HelloThisWorld/winTerm/commit/cc8f82774) (pull request #46)
+- **Branch:** `feature/v1.3.3-pane-search-phase3`, based on `main` at
+  `97ecb7e85` (Pane Search Phase 2 checkpoint, pull request #45)
+- **Version intent:** engineering checkpoint `1.3.3`, same mechanism as
+  v1.3.1/v1.3.2: stable channel, no prerelease suffix, package version
+  `1.3.3.0`, and `v1.3.3` appended to the release workflow's
+  checkpoint-tag lists so a pushed checkpoint tag runs quick validation
+  only. Not a published release; Latest and WinGet keep pointing at
+  v1.2.0, and v1.3.0-beta3 remains the newest published prerelease.
+- **Summary:** no new search feature and no visual change — Phase 3 makes
+  the Phase 1/2 pane search reliable under real workloads. Live typing is
+  coalesced per pane (50 ms, leading immediate + trailing latest; the
+  callback re-reads the search box at fire time, so the latest query
+  always wins, navigation never acts on a stale query, and a fire after
+  Esc finds the box closed). An open search now converges during
+  sustained output: the debounced 100 ms OutputIdle refresh — which
+  continuous output starves indefinitely — is complemented by a
+  non-debounced 500 ms cap armed only while a search is active, so
+  `tail -f`-style streams keep the counter, highlights, and scrollbar
+  overview current, while a closed search costs the output path one
+  relaxed atomic load and schedules nothing. The scrollbar mark bitmap
+  repaints only when its content inputs change (geometry, categories,
+  search-state generation, pip color, buffer mutation id while generic
+  marks render), so plain scrolling with huge result sets stops
+  re-enumerating occurrences and mark rows for identical pixels.
+- **Edge-case fixes:** pane resize with an active search no longer
+  converts pre-reflow spans into a stray selection (the GH#19358
+  select-on-close behavior now belongs to the close path only);
+  main/alternate screen-buffer switches drop the other buffer's highlight
+  spans immediately while search keeps following the active buffer; and
+  clearing search releases the terminal-side highlight copy instead of
+  retaining its capacity. Regex stays on the existing ICU engine, whose
+  compiled-in time/stack limits bound pathological patterns; invalid
+  patterns keep reporting the existing invalid status with no stale
+  results.
+- **Architecture:** still no second search engine, no index, no buffer
+  mirror, no polling, no timers outside the two bounded throttles, and
+  pane-local scheduling only — one pane's typing can never cancel another
+  pane's search.
+- **Tests:** deterministic coverage for mutation invalidation and
+  post-output count refresh, focused-match anchoring while output appends
+  matches, scrollback-eviction safety, reflow invalidation with the
+  no-stray-selection guarantee, alternate-screen transitions, search
+  generation/arming semantics, scrollbar repaint-signature contracts, and
+  wide-character span widths (Traditional/Simplified Chinese, Japanese,
+  Korean, accented Latin, emoji); plus a log-only scan-cost benchmark
+  scaled locally through `WINTERM_SEARCH_BENCH_LINES`. No wall-clock
+  assertions in CI.
+- **Wiki pages synchronized:** [Changelog](Changelog) mirrors the
+  canonical `CHANGELOG.md` entry for 1.3.3.
+
 ## 2026-08-12 — Pane Search Phase 2: search UX and scrollbar overview (`v1.3.2` checkpoint)
 
 - **Source:** [`740ff18f7`](https://github.com/HelloThisWorld/winTerm/commit/740ff18f7) (pull request #45)

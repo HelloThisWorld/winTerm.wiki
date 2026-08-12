@@ -6,6 +6,25 @@ This page mirrors every canonical version and records the publication status
 visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
 latest public release.
 
+## 1.3.3 - 2026-08-12
+
+Engineering checkpoint, Pane Search Phase 3: performance and edge-case
+hardening, with no new search feature and no visual change. Live typing is
+coalesced per pane (50 ms, leading immediate, latest query always wins;
+navigation stays synchronous on the box's current text). An open search now
+converges during sustained output through a non-debounced 500 ms refresh
+cap armed only while a search is active — `tail -f`-style streams no longer
+freeze the counter, highlights, or scrollbar overview — while a closed
+search keeps costing the output path nothing. The scrollbar mark bitmap
+repaints only when its content inputs change, so plain scrolling with huge
+result sets stops re-enumerating matches. Pane resize no longer converts
+pre-reflow spans into a stray selection, main/alternate screen switches
+drop the other buffer's highlight spans immediately, and clearing search
+releases the terminal-side span copy. Deterministic tests cover eviction,
+reflow, alt-screen, Unicode span widths, and scheduling semantics. Like the
+other checkpoints, nothing is published: Latest keeps pointing at v1.2.0
+and v1.3.0-beta3 stays the newest prerelease.
+
 ## 1.3.2 - 2026-08-12
 
 Engineering checkpoint, Pane Search Phase 2: search UX and the scrollbar

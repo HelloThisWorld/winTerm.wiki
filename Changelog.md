@@ -3,8 +3,41 @@
 The canonical source is the repository
 [`CHANGELOG.md`](https://github.com/HelloThisWorld/winTerm/blob/main/CHANGELOG.md).
 This page mirrors every canonical version and records the publication status
-visible on GitHub as of 2026-08-02. Engineering checkpoints do not replace the
-latest public release.
+visible on GitHub as of 2026-08-13: GitHub Latest is `v1.3.0`, and
+`v1.4.0-beta` is the newest published prerelease. Engineering checkpoints do
+not replace the latest public release.
+
+## 1.4.0-beta - 2026-08-13
+
+Beta prerelease of the Pane Search release. Manual validation of
+v1.4.0-alpha passed — live search under sustained Kafka/Spring Boot log
+output, navigation, the counter, and the scrollbar overview — so the alpha
+content is promoted unchanged with beta metadata (package `1.4.0.1`,
+suffix `beta`). Published as a GitHub prerelease with the standard asset
+layout; the stable v1.3.0 holds Latest. Beta feedback decides the stable
+1.4.0 promotion.
+
+## 1.3.0 - 2026-08-13
+
+Stable release of the Command Timeline and Visual Progress generation,
+promoting the field-tested v1.3.0-beta3 tree with stable metadata
+(package `1.3.0.7`, no suffix) from the `release/v1.3.0` maintenance
+branch. **GitHub Latest moves from v1.2.0 to v1.3.0.** Highlights since
+v1.2.0: the per-pane Command Timeline built exclusively from OSC 133
+shell integration, automatic PowerShell shell integration, and the Visual
+Progress hardening from six prerelease field rounds including the bounded
+one-shot launch fallback.
+
+## 1.4.0-alpha - 2026-08-13
+
+Alpha prerelease: the Pane Search integration candidate, bundling the
+v1.3.1/v1.3.2/v1.3.3 engineering checkpoints on top of v1.3.0-beta3.
+`Ctrl+F` searches the active pane only, live across the entire scrollback,
+with the winTerm compact search box, `current / total` counter, case and
+regex modes, wrap-around navigation, and the scrollbar search overview;
+hardened for rapid typing, continuous output, large match counts,
+resize/reflow, alternate-screen applications, and Unicode. Superseded the
+same day by 1.4.0-beta after manual validation passed.
 
 ## 1.3.3 - 2026-08-12
 

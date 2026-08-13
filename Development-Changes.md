@@ -4,6 +4,44 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-13 — Pane Search beta published (`v1.4.0-beta` prerelease)
+
+- **Source:** [`63c52f538`](https://github.com/HelloThisWorld/winTerm/commit/63c52f538) (pull request #48)
+- **Version intent:** published GitHub **prerelease** `1.4.0-beta` on the beta channel — package version `1.4.0.1`, module `1.4.0` with suffix `beta`, tag `v1.4.0-beta`. Manual validation of v1.4.0-alpha **passed** (live search under sustained Kafka/Spring Boot log output, navigation, counter, scrollbar overview), so the alpha content is promoted unchanged with beta metadata. The same guarded pipeline published it; the new stable v1.3.0 holds Latest, and this beta replaces v1.4.0-alpha as the newest prerelease. The stable pointers on `main` (READMEs, CHANGELOG assertion, verify-version) moved from 1.2.0 to 1.3.0 in the same pull request.
+- **Summary:** Pane Search for wider testing — `Ctrl+F` active-pane live search across the entire scrollback with all-match highlighting, wrap-around navigation, case/regex modes, the winTerm compact search box with the `current / total` counter, the scrollbar match overview, and the Phase 3 hardening for sustained output, huge match counts, resize/reflow, alternate screens, and Unicode. Beta feedback decides the stable 1.4.0 promotion.
+- **Wiki pages synchronized:** [Changelog](Changelog).
+
+## 2026-08-13 — winTerm 1.3.0 stable published; GitHub Latest moves (`v1.3.0`)
+
+- **Source:** [`79f4c8033`](https://github.com/HelloThisWorld/winTerm/commit/79f4c8033) on the `release/v1.3.0` maintenance branch (from the `v1.3.0-beta3` tree at `feb2687e5`; merged into `main` history through pull request #49)
+- **Version intent:** stable release `1.3.0` — package version `1.3.0.7`, no prerelease suffix, channel `stable`, `ReleaseChannel Stable`. Content is identical to the field-tested v1.3.0-beta3; only the version metadata changed. The full guarded release pipeline built, round-trip-tested, attested, and published the assets, and GitHub Latest moved from v1.2.0 to **v1.3.0**.
+- **Summary:** the Command Timeline generation reaches stable — per-pane OSC 133 command history with load-without-executing, filtering, copy command/output, jump to output, and trustworthy status; automatic PowerShell shell integration; and the Visual Progress hardening from six prerelease field rounds, including the bounded one-shot launch fallback.
+- **Wiki pages synchronized:** [Changelog](Changelog).
+
+## 2026-08-13 — Pane Search integration candidate published (`v1.4.0-alpha` prerelease)
+
+- **Source:** [`45cf23975`](https://github.com/HelloThisWorld/winTerm/commit/45cf23975) (pull request #47)
+- **Branch:** `release/v1.4.0-alpha`, based on `main` at `e436fdf00`
+  (Pane Search Phase 3 checkpoint, pull request #46)
+- **Version intent:** published GitHub **prerelease** `1.4.0-alpha` on the
+  alpha channel — package version `1.4.0.0`, module `1.4.0` with prerelease
+  suffix `alpha`, executable metadata `1.4`, tag `v1.4.0-alpha`. Unlike the
+  engineering checkpoints, the tag runs the full guarded release pipeline
+  (x64 Release build with compiled tests, artifact generation, draft asset
+  re-download and installer/portable round-trip testing, attestation, then
+  publication with `--prerelease --latest=false`). GitHub Latest keeps
+  pointing at v1.2.0; WinGet is untouched; v1.4.0-alpha replaces
+  v1.3.0-beta3 as the newest published prerelease.
+- **Summary:** the integration candidate bundling the three Pane Search
+  engineering checkpoints — Phase 1 active-pane `Ctrl+F` search (v1.3.1),
+  Phase 2 winTerm search box and scrollbar overview (v1.3.2), and Phase 3
+  performance/edge-case hardening (v1.3.3) — on top of everything in
+  v1.3.0-beta3, published for hands-on manual validation. A `PASS` verdict
+  promotes the build to `1.4.0-beta`; a `FAIL` produces a fixed
+  `1.4.1-alpha`. Only the user authorizes the promotion.
+- **Wiki pages synchronized:** [Changelog](Changelog) mirrors the canonical
+  `CHANGELOG.md` entry for 1.4.0-alpha.
+
 ## 2026-08-12 — Pane Search Phase 3: performance and edge-case hardening (`v1.3.3` checkpoint)
 
 - **Source:** [`cc8f82774`](https://github.com/HelloThisWorld/winTerm/commit/cc8f82774) (pull request #46)

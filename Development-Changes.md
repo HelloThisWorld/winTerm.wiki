@@ -8,6 +8,7 @@ the Wiki explains their user-visible and engineering effect.
 
 - **Source:** [`74ac41f62ba26d603ccde0c39acbcaed33e15e98`](https://github.com/HelloThisWorld/winTerm/commit/74ac41f62ba26d603ccde0c39acbcaed33e15e98)
 - **Pull request:** [#51 — release: winTerm 1.4.2 stable](https://github.com/HelloThisWorld/winTerm/pull/51)
+- **Merged source:** [`0ee3adcb63c9cb028a44badeddb0362db38fa5f7`](https://github.com/HelloThisWorld/winTerm/commit/0ee3adcb63c9cb028a44badeddb0362db38fa5f7)
 - **Branch:** `codex/release-v1.4.2`, based on `main` at
   `09dc76796725d9b7bd7b0d86a28196bce14698c7`.
 - **Release intent:** stable `1.4.2` / package `1.4.2.0` / module

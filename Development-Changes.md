@@ -4,6 +4,39 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-25 — winTerm 1.4.1 stable release candidate
+
+- **Source:** [`2dbd0bfe86292fc377e279b8556c20e69b7cf247`](https://github.com/HelloThisWorld/winTerm/commit/2dbd0bfe86292fc377e279b8556c20e69b7cf247)
+- **Branch:** `codex/release-v1.4.1`, based on `main` at
+  `63c52f538abc29d434077c60acfc5e4aafe95d1b`.
+- **Release intent:** stable `1.4.1` / package `1.4.1.0` / module `1.4.1`
+  with no prerelease suffix / intended tag `v1.4.1`. This candidate promotes
+  the complete Pane Search development line and Click to position cursor as
+  stable features; the guarded tag workflow remains authoritative for the
+  final public build, asset round trip, attestation, and GitHub Latest state.
+- **Summary:** makes plain single-click cursor positioning a release-time
+  action after the established drag threshold, preserves selection,
+  Ctrl+Click hyperlink, and VT mouse precedence, restricts movement to a
+  trustworthy current OSC 133 command, validates every coordinate before
+  TextBuffer access, and counts full-width glyphs as one shell character. The
+  winTerm-branded default is enabled while explicit user `false` settings and
+  generic Microsoft Terminal defaults remain unchanged. English and Japanese
+  Settings resources, stable release/version metadata, READMEs, changelog,
+  release notes, shortcuts, and progress records move together to 1.4.1.
+- **Upstream provenance:** safety intent reviewed from Microsoft Terminal PR
+  #20442, merged as
+  [`de3fc87d186e5da1d5ccd8731412905f5e2aba30`](https://github.com/microsoft/terminal/commit/de3fc87d186e5da1d5ccd8731412905f5e2aba30);
+  later upstream history was audited for directly related cursor-reposition
+  fixes without performing a broad upstream merge.
+- **Validation:** Debug x64 package and the Settings Model, Terminal App, and
+  Control test projects build cleanly; compiled suites pass 381/381, 51/51,
+  and 93/93 respectively. Relevant, Smoke, Visual Progress source, version,
+  branding, and whitespace gates pass. Interactive multi-shell GUI exercises
+  remain a separately reported manual-validation boundary.
+- **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/2dbd0bfe86292fc377e279b8556c20e69b7cf247/docs/releases/1.4.1.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/2dbd0bfe86292fc377e279b8556c20e69b7cf247/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/2dbd0bfe86292fc377e279b8556c20e69b7cf247/docs/current-progress.md).
+
 ## 2026-08-13 — Pane Search beta published (`v1.4.0-beta` prerelease)
 
 - **Source:** [`63c52f538`](https://github.com/HelloThisWorld/winTerm/commit/63c52f538) (pull request #48)

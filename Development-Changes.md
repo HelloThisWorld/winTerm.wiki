@@ -4,6 +4,34 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-25 — winTerm 1.4.2 safeguarded stable release patch
+
+- **Source:** [`74ac41f62ba26d603ccde0c39acbcaed33e15e98`](https://github.com/HelloThisWorld/winTerm/commit/74ac41f62ba26d603ccde0c39acbcaed33e15e98)
+- **Branch:** `codex/release-v1.4.2`, based on `main` at
+  `09dc76796725d9b7bd7b0d86a28196bce14698c7`.
+- **Release intent:** stable `1.4.2` / package `1.4.2.0` / module
+  `1.4.2` with no prerelease suffix / intended tag `v1.4.2`.
+- **Reason:** the immutable `v1.4.1` tag completed its build, compiled tests,
+  packaging, installer/Portable lifecycle tests, checksum coverage, and exact
+  asset allowlist, but publication stopped before attestations or GitHub
+  Release creation because the notes used `## Signing notice` rather than
+  the verifier's canonical `## Signing` heading. Repository safeguards
+  prohibit moving or replacing a published tag, so the corrected candidate
+  advances to a new patch version.
+- **Summary:** preserves the fully validated Pane Search and Click to position
+  cursor application payload while synchronizing every application, package,
+  module, Windows resource, workspace fallback, README, release note, changelog,
+  progress, and validation surface to 1.4.2. The notes retain exactly one
+  unsigned-installer disclosure and the SmartScreen guidance.
+- **Validation:** version consistency, branding, Visual Progress source
+  boundaries, release-workflow security, privacy, whitespace, and the complete
+  Smoke suite pass locally. The pull-request and guarded tag workflows remain
+  authoritative for the rebuilt x64 Release binaries and public asset
+  round-trip.
+- **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/74ac41f62ba26d603ccde0c39acbcaed33e15e98/docs/releases/1.4.2.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/74ac41f62ba26d603ccde0c39acbcaed33e15e98/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/74ac41f62ba26d603ccde0c39acbcaed33e15e98/docs/current-progress.md).
+
 ## 2026-08-25 — winTerm 1.4.1 stable release candidate
 
 - **Source:** [`2dbd0bfe86292fc377e279b8556c20e69b7cf247`](https://github.com/HelloThisWorld/winTerm/commit/2dbd0bfe86292fc377e279b8556c20e69b7cf247)

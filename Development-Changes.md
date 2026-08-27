@@ -11,11 +11,10 @@ the Wiki explains their user-visible and engineering effect.
 - **Merged source:** [`bcfbe0e6d20432c60ed8ab6f85b56e8e278ca8f5`](https://github.com/HelloThisWorld/winTerm/commit/bcfbe0e6d20432c60ed8ab6f85b56e8e278ca8f5)
 - **Branch:** `fix/v1.4.3-click-position`, based on `main` at
   `0ee3adcb63c9cb028a44badeddb0362db38fa5f7`.
-- **Release intent:** stable `1.4.3` / package `1.4.3.0` / module `1.4.3`,
-  with no prerelease suffix / intended tag `v1.4.3`. The planned public
-  Release URL is [v1.4.3](https://github.com/HelloThisWorld/winTerm/releases/tag/v1.4.3),
-  which remains unpublished until the physical-mouse gate passes, the pull
-  request is merged, and the guarded tag workflow completes.
+- **Release:** [v1.4.3 — winTerm 1.4.3](https://github.com/HelloThisWorld/winTerm/releases/tag/v1.4.3),
+  published 2026-08-27 01:19:38 UTC as stable, non-draft, non-prerelease, and
+  GitHub Latest. The annotated `v1.4.3` tag resolves to the exact merged
+  `main` commit `bcfbe0e6d20432c60ed8ab6f85b56e8e278ca8f5`.
 - **Bug and root cause:** normal sub-threshold physical pointer jitter could
   make Click to position cursor intermittent, and one rejected gesture could
   poison later clicks. `PointerMoved` asked Core to extend a selection even
@@ -40,11 +39,27 @@ the Wiki explains their user-visible and engineering effect.
   and staged-layout validation pass. Supplemental OS-injected real-window
   validation passed 30/30 insertion/readback clicks with actual one-pixel
   motion plus paced drag, double-click word, and triple-click line selection.
+- **Formal release workflow:** [run 33027002544](https://github.com/HelloThisWorld/winTerm/actions/runs/33027002544)
+  passed exact-source guards, full x64 Release build and compiled tests,
+  current-user/all-users installer lifecycle tests, Portable verification,
+  attestations, Draft asset round-trip, publication, and public asset
+  round-trip. The public Release contains exactly eight allowlisted assets;
+  independent anonymous re-download verified all checksums, layouts, metadata,
+  SBOMs, notes, and the explicitly unsigned installer state. GitHub
+  `/releases/latest` resolves to `v1.4.3`.
 - **Manual release gate:** physical-mouse validation and five clean prompt
-  lifecycles are explicitly **NOT RUN**. Pull request #52 was created as a
+  lifecycles remain explicitly **NOT RUN**. Pull request #52 was created as a
   Draft without the `build` label, then merged by the repository owner before
-  this gate completed. Tag creation, the GitHub Release, and site publication
-  remain blocked on the manual gate.
+  this gate completed. The repository owner subsequently authorized Release
+  and website publication; this authorization does not convert the unrun
+  physical/manual scenarios into a PASS.
+- **Website:** [winterm-site PR #13](https://github.com/HelloThisWorld/winterm-site/pull/13)
+  merged as [`71de156486029d151d2447a823e708468f5ce7bd`](https://github.com/HelloThisWorld/winterm-site/commit/71de156486029d151d2447a823e708468f5ce7bd).
+  [winterm.dev](https://winterm.dev/) and its Japanese homepage/changelog now
+  show 1.4.3, the real asset URLs and publication date, focused regression
+  notes, current application-asset download counts, and a calendar-month NEW
+  expiry of 2026-11-27 01:19:38 UTC. Site CI, Cloudflare Pages, browser checks,
+  SEO/structured data, sitemap, robots, and public HTTP verification pass.
 - **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/docs/releases/1.4.3.md),
   [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/CHANGELOG.md),
   and [current progress](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/docs/current-progress.md).

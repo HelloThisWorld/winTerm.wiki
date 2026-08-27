@@ -4,6 +4,49 @@ This ledger maps winTerm source changes to their durable GitHub records and
 the Wiki pages synchronized with them. Source commits remain authoritative;
 the Wiki explains their user-visible and engineering effect.
 
+## 2026-08-27 — winTerm 1.4.3 click-position reliability hotfix
+
+- **Source:** [`9d34c790545f0ccc2b9c043279726804de806660`](https://github.com/HelloThisWorld/winTerm/commit/9d34c790545f0ccc2b9c043279726804de806660)
+- **Pull request:** [#52 — fix: restore reliable click-to-position cursor in 1.4.3](https://github.com/HelloThisWorld/winTerm/pull/52)
+- **Branch:** `fix/v1.4.3-click-position`, based on `main` at
+  `0ee3adcb63c9cb028a44badeddb0362db38fa5f7`.
+- **Release intent:** stable `1.4.3` / package `1.4.3.0` / module `1.4.3`,
+  with no prerelease suffix / intended tag `v1.4.3`. The planned public
+  Release URL is [v1.4.3](https://github.com/HelloThisWorld/winTerm/releases/tag/v1.4.3),
+  which remains unpublished until the physical-mouse gate passes, the pull
+  request is merged, and the guarded tag workflow completes.
+- **Bug and root cause:** normal sub-threshold physical pointer jitter could
+  make Click to position cursor intermittent, and one rejected gesture could
+  poison later clicks. `PointerMoved` asked Core to extend a selection even
+  when no drag selection existed; Core correctly ignored the request, but
+  Interactivity still marked selection-copy state dirty. `PointerReleased`
+  then treated that unrelated state as a reason to reject cursor positioning,
+  and the stale value could survive into later gestures.
+- **Fix:** selection-end updates now start only after the existing drag
+  threshold is crossed or while a drag already exists. Core reports whether
+  an update actually changed a selection, CopyOnSelect state becomes dirty
+  only for that real update, and release-time cursor repositioning is governed
+  by its own pending gesture state while no-selection releases normalize stale
+  copy state. Existing hyperlink, VT mouse, multi-click, Shift+Click,
+  selection, coordinate, editable-range, full-width-glyph, and split-pane
+  precedence and safety checks remain intact.
+- **Regression coverage:** focused cursor-reposition tests pass 11/11,
+  including sub-threshold jitter, several and repeated clicks, poisoned-state
+  recovery, threshold boundaries, CopyOnSelect ownership, and stale-state
+  recovery. Debug suites pass SettingsModel 245/245, TerminalApp 51/51, and
+  TerminalControl 100/100; the same three Release suites also pass. Full x64
+  Release application/test build, smoke, version, branding, source-boundary,
+  and staged-layout validation pass. Supplemental OS-injected real-window
+  validation passed 30/30 insertion/readback clicks with actual one-pixel
+  motion plus paced drag, double-click word, and triple-click line selection.
+- **Manual release gate:** physical-mouse validation and five clean prompt
+  lifecycles are explicitly **NOT RUN**. Pull request #52 is a Draft, and the
+  `build` label, merge, tag, Release, and site publication remain blocked on
+  that gate.
+- **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/docs/releases/1.4.3.md),
+  [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/CHANGELOG.md),
+  and [current progress](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/docs/current-progress.md).
+
 ## 2026-08-25 — winTerm 1.4.2 safeguarded stable release patch
 
 - **Source:** [`74ac41f62ba26d603ccde0c39acbcaed33e15e98`](https://github.com/HelloThisWorld/winTerm/commit/74ac41f62ba26d603ccde0c39acbcaed33e15e98)

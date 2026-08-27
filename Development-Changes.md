@@ -8,6 +8,7 @@ the Wiki explains their user-visible and engineering effect.
 
 - **Source:** [`9d34c790545f0ccc2b9c043279726804de806660`](https://github.com/HelloThisWorld/winTerm/commit/9d34c790545f0ccc2b9c043279726804de806660)
 - **Pull request:** [#52 — fix: restore reliable click-to-position cursor in 1.4.3](https://github.com/HelloThisWorld/winTerm/pull/52)
+- **Merged source:** [`bcfbe0e6d20432c60ed8ab6f85b56e8e278ca8f5`](https://github.com/HelloThisWorld/winTerm/commit/bcfbe0e6d20432c60ed8ab6f85b56e8e278ca8f5)
 - **Branch:** `fix/v1.4.3-click-position`, based on `main` at
   `0ee3adcb63c9cb028a44badeddb0362db38fa5f7`.
 - **Release intent:** stable `1.4.3` / package `1.4.3.0` / module `1.4.3`,
@@ -40,9 +41,10 @@ the Wiki explains their user-visible and engineering effect.
   validation passed 30/30 insertion/readback clicks with actual one-pixel
   motion plus paced drag, double-click word, and triple-click line selection.
 - **Manual release gate:** physical-mouse validation and five clean prompt
-  lifecycles are explicitly **NOT RUN**. Pull request #52 is a Draft, and the
-  `build` label, merge, tag, Release, and site publication remain blocked on
-  that gate.
+  lifecycles are explicitly **NOT RUN**. Pull request #52 was created as a
+  Draft without the `build` label, then merged by the repository owner before
+  this gate completed. Tag creation, the GitHub Release, and site publication
+  remain blocked on the manual gate.
 - **Documentation:** [release notes](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/docs/releases/1.4.3.md),
   [repository changelog](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/CHANGELOG.md),
   and [current progress](https://github.com/HelloThisWorld/winTerm/blob/9d34c790545f0ccc2b9c043279726804de806660/docs/current-progress.md).
